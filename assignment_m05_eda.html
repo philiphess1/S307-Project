@@ -7848,15 +7848,15 @@ You can use the <a href="exploratory_data_analysis.ipynb">exploratory_data_analy
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
-<h2 id="Billboard-Hot-100---Exploratory-Data-Analysis">Billboard Hot 100 - Exploratory Data Analysis<a class="anchor-link" href="#Billboard-Hot-100---Exploratory-Data-Analysis">¶</a></h2><p>For this assignment, I chose the <strong>Billboard Hot 100</strong> dataset, which contains records of songs that appeared on the Billboard Hot 100 chart in the year 2000. Each entry includes the song's artist, title, genre, and its chart position over up to 76 weeks.</p>
-<p>I will explore the dataset by:</p>
+<h2 id="Billboard-Hot-100---Exploratory-Data-Analysis">Billboard Hot 100 - Exploratory Data Analysis<a class="anchor-link" href="#Billboard-Hot-100---Exploratory-Data-Analysis">¶</a></h2><p>I picked the <strong>Billboard Hot 100</strong> dataset for this assignment. It has data on songs from the Billboard Hot 100 chart in 2000 - stuff like artist name, track title, genre, and the chart position each week for up to 76 weeks.</p>
+<p>Here's my plan:</p>
 <ol>
-<li>Loading and inspecting the data</li>
-<li>Computing summary statistics</li>
-<li>Cleaning and preprocessing the data</li>
-<li>Transforming the data into a tidy (long) format</li>
-<li>Creating visualizations to uncover patterns</li>
-<li>Summarizing insights and conclusions</li>
+<li>Load and look at the data</li>
+<li>Get some summary statistics</li>
+<li>Clean up the data</li>
+<li>Reshape it into a long format</li>
+<li>Make some charts</li>
+<li>Write up what I found</li>
 </ol>
 </div>
 </div>
@@ -7868,7 +7868,7 @@ You can use the <a href="exploratory_data_analysis.ipynb">exploratory_data_analy
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="1.-Import-Libraries-and-Load-the-Dataset">1. Import Libraries and Load the Dataset<a class="anchor-link" href="#1.-Import-Libraries-and-Load-the-Dataset">¶</a></h3>
+<h3 id="1.-Import-Libraries-and-Load-the-Dataset">1. Import Libraries and Load the Dataset<a class="anchor-link" href="#1.-Import-Libraries-and-Load-the-Dataset">¶</a></h3><p>First I'll import pandas, numpy, matplotlib, and seaborn, then load the CSV.</p>
 </div>
 </div>
 </div>
@@ -8090,7 +8090,7 @@ You can use the <a href="exploratory_data_analysis.ipynb">exploratory_data_analy
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="2.-Initial-Data-Inspection">2. Initial Data Inspection<a class="anchor-link" href="#2.-Initial-Data-Inspection">¶</a></h3><p>Let's examine the structure of the dataset, including column types and missing values.</p>
+<h3 id="2.-Initial-Data-Inspection">2. Initial Data Inspection<a class="anchor-link" href="#2.-Initial-Data-Inspection">¶</a></h3><p>Let me check what columns we have, their types, and how many missing values there are.</p>
 </div>
 </div>
 </div>
@@ -8270,7 +8270,7 @@ memory usage: 205.7 KB
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="3.-Summary-Statistics">3. Summary Statistics<a class="anchor-link" href="#3.-Summary-Statistics">¶</a></h3><p>Let's compute summary statistics for the dataset. The weekly position columns contain chart rankings (1 = best), so lower values indicate higher chart performance.</p>
+<h3 id="3.-Summary-Statistics">3. Summary Statistics<a class="anchor-link" href="#3.-Summary-Statistics">¶</a></h3><p>The weekly columns have chart rankings where 1 is the best, so a lower number means the song was doing better that week.</p>
 </div>
 </div>
 </div>
@@ -8380,11 +8380,11 @@ Name: x1st.week, dtype: float64</pre>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.-Data-Cleaning-and-Preprocessing">4. Data Cleaning and Preprocessing<a class="anchor-link" href="#4.-Data-Cleaning-and-Preprocessing">¶</a></h3><p>The dataset needs several cleaning steps:</p>
+<h3 id="4.-Data-Cleaning-and-Preprocessing">4. Data Cleaning and Preprocessing<a class="anchor-link" href="#4.-Data-Cleaning-and-Preprocessing">¶</a></h3><p>There's a few things I need to fix:</p>
 <ul>
-<li>Convert date columns to datetime format</li>
-<li>Convert weekly position columns to numeric (some contain empty strings and "NA")</li>
-<li>Create a tidy (long) format for easier analysis</li>
+<li>The date columns are strings right now, so I'll convert them to datetime</li>
+<li>Some of the weekly columns have empty strings and "NA" mixed in with the numbers, so I need to convert those to actual NaN values</li>
+<li>I also want to reshape the data from wide to long format so it's easier to work with</li>
 </ul>
 </div>
 </div>
@@ -8737,7 +8737,7 @@ Name: best_position, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="5.-Data-Visualization">5. Data Visualization<a class="anchor-link" href="#5.-Data-Visualization">¶</a></h3><p>Now let's create several visualizations to explore patterns in the data.</p>
+<h3 id="5.-Data-Visualization">5. Data Visualization<a class="anchor-link" href="#5.-Data-Visualization">¶</a></h3><p>Now for the fun part - let me make some charts to see what's going on in the data.</p>
 </div>
 </div>
 </div>
@@ -8748,7 +8748,7 @@ Name: best_position, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="5.1-Distribution-of-Weeks-on-Chart">5.1 Distribution of Weeks on Chart<a class="anchor-link" href="#5.1-Distribution-of-Weeks-on-Chart">¶</a></h4><p>How long do songs typically stay on the Billboard Hot 100?</p>
+<h4 id="5.1-Distribution-of-Weeks-on-Chart">5.1 Distribution of Weeks on Chart<a class="anchor-link" href="#5.1-Distribution-of-Weeks-on-Chart">¶</a></h4><p>I want to see how long songs typically last on the chart.</p>
 </div>
 </div>
 </div>
@@ -8794,7 +8794,7 @@ Name: best_position, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="5.2-Distribution-of-Best-Chart-Position">5.2 Distribution of Best Chart Position<a class="anchor-link" href="#5.2-Distribution-of-Best-Chart-Position">¶</a></h4><p>What is the distribution of the peak (best) chart positions?</p>
+<h4 id="5.2-Distribution-of-Best-Chart-Position">5.2 Distribution of Best Chart Position<a class="anchor-link" href="#5.2-Distribution-of-Best-Chart-Position">¶</a></h4><p>How are the peak positions spread out? Do most songs peak near the top or the bottom?</p>
 </div>
 </div>
 </div>
@@ -8837,7 +8837,7 @@ Name: best_position, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="5.3-Genre-Distribution">5.3 Genre Distribution<a class="anchor-link" href="#5.3-Genre-Distribution">¶</a></h4><p>Which genres are most represented on the Billboard Hot 100?</p>
+<h4 id="5.3-Genre-Distribution">5.3 Genre Distribution<a class="anchor-link" href="#5.3-Genre-Distribution">¶</a></h4><p>Which genres show up the most?</p>
 </div>
 </div>
 </div>
@@ -8883,7 +8883,7 @@ Name: best_position, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="5.4-Weeks-on-Chart-vs.-Best-Position-(Scatterplot)">5.4 Weeks on Chart vs. Best Position (Scatterplot)<a class="anchor-link" href="#5.4-Weeks-on-Chart-vs.-Best-Position-(Scatterplot)">¶</a></h4><p>Is there a relationship between how long a song stays on the chart and how high it climbs?</p>
+<h4 id="5.4-Weeks-on-Chart-vs.-Best-Position-(Scatterplot)">5.4 Weeks on Chart vs. Best Position (Scatterplot)<a class="anchor-link" href="#5.4-Weeks-on-Chart-vs.-Best-Position-(Scatterplot)">¶</a></h4><p>Do songs that stay on the chart longer also reach higher positions? Let me check with a scatterplot.</p>
 </div>
 </div>
 </div>
@@ -8928,7 +8928,7 @@ Name: best_position, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="5.5-Top-10-Artists-by-Number-of-Songs-on-the-Chart">5.5 Top 10 Artists by Number of Songs on the Chart<a class="anchor-link" href="#5.5-Top-10-Artists-by-Number-of-Songs-on-the-Chart">¶</a></h4><p>Which artists had the most songs on the Billboard Hot 100?</p>
+<h4 id="5.5-Top-10-Artists-by-Number-of-Songs-on-the-Chart">5.5 Top 10 Artists by Number of Songs on the Chart<a class="anchor-link" href="#5.5-Top-10-Artists-by-Number-of-Songs-on-the-Chart">¶</a></h4><p>Which artists had the most songs charting?</p>
 </div>
 </div>
 </div>
@@ -8974,7 +8974,7 @@ Name: best_position, dtype: float64
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="5.6-Chart-Trajectory-of-Top-Songs">5.6 Chart Trajectory of Top Songs<a class="anchor-link" href="#5.6-Chart-Trajectory-of-Top-Songs">¶</a></h4><p>Let's look at how the top 5 longest-charting songs performed over time.</p>
+<h4 id="5.6-Chart-Trajectory-of-Top-Songs">5.6 Chart Trajectory of Top Songs<a class="anchor-link" href="#5.6-Chart-Trajectory-of-Top-Songs">¶</a></h4><p>I want to see how the songs that stayed on the chart the longest moved up and down week by week.</p>
 </div>
 </div>
 </div>
@@ -9045,7 +9045,7 @@ artist.inverted               track  weeks_on_chart
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="5.7-Average-Chart-Position-by-Genre-Over-Time">5.7 Average Chart Position by Genre Over Time<a class="anchor-link" href="#5.7-Average-Chart-Position-by-Genre-Over-Time">¶</a></h4><p>How do different genres perform on average across weeks?</p>
+<h4 id="5.7-Average-Chart-Position-by-Genre-Over-Time">5.7 Average Chart Position by Genre Over Time<a class="anchor-link" href="#5.7-Average-Chart-Position-by-Genre-Over-Time">¶</a></h4><p>Do some genres do better on the charts than others as weeks go on?</p>
 </div>
 </div>
 </div>
@@ -9098,7 +9098,7 @@ artist.inverted               track  weeks_on_chart
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="5.8-Heatmap-of-Correlations">5.8 Heatmap of Correlations<a class="anchor-link" href="#5.8-Heatmap-of-Correlations">¶</a></h4><p>Let's check correlations between the first entry position, best position, and weeks on chart.</p>
+<h4 id="5.8-Correlation-Heatmap">5.8 Correlation Heatmap<a class="anchor-link" href="#5.8-Correlation-Heatmap">¶</a></h4><p>Let me see how entry position, best position, and weeks on chart relate to each other.</p>
 </div>
 </div>
 </div>
@@ -9143,7 +9143,7 @@ artist.inverted               track  weeks_on_chart
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="5.9-Box-Plot:-Weeks-on-Chart-by-Genre">5.9 Box Plot: Weeks on Chart by Genre<a class="anchor-link" href="#5.9-Box-Plot:-Weeks-on-Chart-by-Genre">¶</a></h4>
+<h4 id="5.9-Box-Plot:-Weeks-on-Chart-by-Genre">5.9 Box Plot: Weeks on Chart by Genre<a class="anchor-link" href="#5.9-Box-Plot:-Weeks-on-Chart-by-Genre">¶</a></h4><p>How does chart longevity compare across genres?</p>
 </div>
 </div>
 </div>
@@ -9180,12 +9180,12 @@ artist.inverted               track  weeks_on_chart
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/tmp/ipykernel_4021/3052267693.py:7: FutureWarning: 
+<pre>/tmp/ipykernel_6609/3052267693.py:7: FutureWarning: 
 
 Passing `palette` without assigning `hue` is deprecated and will be removed in v0.14.0. Assign the `x` variable to `hue` and set `legend=False` for the same effect.
 
   sns.boxplot(data=df_filtered, x="genre", y="weeks_on_chart", ax=ax, palette="Set2")
-/tmp/ipykernel_4021/3052267693.py:11: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator.
+/tmp/ipykernel_6609/3052267693.py:11: UserWarning: set_ticklabels() should only be used with a fixed number of ticks, i.e. after set_ticks() or using a FixedLocator.
   ax.set_xticklabels(ax.get_xticklabels(), rotation=45, ha="right")
 </pre>
 </div>
@@ -9205,32 +9205,28 @@ Passing `palette` without assigning `hue` is deprecated and will be removed in v
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="6.-Summary-of-Insights-and-Conclusions">6. Summary of Insights and Conclusions<a class="anchor-link" href="#6.-Summary-of-Insights-and-Conclusions">¶</a></h3><p>After performing this exploratory data analysis on the Billboard Hot 100 dataset (year 2000), here are the key findings:</p>
-<p><strong>Dataset Overview:</strong></p>
-<ul>
-<li>The dataset contains 317 songs that appeared on the Billboard Hot 100 chart in the year 2000, with chart positions tracked for up to 76 weeks.</li>
-<li>After transforming to a tidy format, we had thousands of individual song-week observations.</li>
-</ul>
-<p><strong>Key Insights:</strong></p>
+<h3 id="6.-What-I-Found">6. What I Found<a class="anchor-link" href="#6.-What-I-Found">¶</a></h3><p>Here's a summary of the main things I noticed from looking at this data:</p>
+<p><strong>About the dataset:</strong> There are 317 songs total that hit the Billboard Hot 100 in 2000. Each song has up to 76 weeks of chart position data, and after reshaping it into the long format I ended up with over 5000 rows.</p>
+<p><strong>Main takeaways:</strong></p>
 <ol>
-<li><p><strong>Most songs have short chart lives:</strong> The distribution of weeks on the chart is right-skewed. Most songs stay on the chart for around 20 weeks, while a few outliers persist for 50+ weeks. This indicates that sustained chart success is rare.</p>
+<li><p><strong>Most songs don't last very long on the chart.</strong> The median is about 18 weeks, and the histogram is skewed right - only a handful of songs make it past 40+ weeks. Getting a long chart run is pretty hard.</p>
 </li>
-<li><p><strong>Genre dominance:</strong> Rock is by far the most represented genre label in this dataset, though this likely reflects Billboard's classification system at the time rather than the actual musical style. Country and Rap/Hip-Hop are also well-represented.</p>
+<li><p><strong>Rock dominates the genre labels</strong>, but honestly I think Billboard was just labeling a lot of stuff as "Rock" back then even if it wasn't really rock music. Country and Rap are the next biggest categories.</p>
 </li>
-<li><p><strong>Entry position predicts success:</strong> Songs that enter the chart at a higher (numerically lower) position tend to achieve better peak positions and stay on the chart longer. The correlation heatmap confirms a positive relationship between entry position and best position.</p>
+<li><p><strong>Where you enter the chart matters.</strong> Looking at the scatterplot and the correlation heatmap, songs that debut at a better position tend to peak higher and stick around longer. The correlation between entry position and best position is pretty strong.</p>
 </li>
-<li><p><strong>Chart trajectory patterns:</strong> The top-charting songs show a common pattern: they enter the chart, climb to their peak over several weeks, and then gradually decline. The rate of ascent and decline varies significantly between songs.</p>
+<li><p><strong>The top songs all follow a similar pattern</strong> - they climb up for a few weeks, hit their peak, then slowly drop back down. You can see this really clearly in the trajectory plot for the top 5 songs.</p>
 </li>
-<li><p><strong>Top artists:</strong> Some artists had multiple songs on the chart during this period, suggesting consistent commercial appeal. The top artists by number of chart entries give a snapshot of who dominated the music scene in 2000.</p>
+<li><p><strong>Some artists just dominated in 2000</strong> - the bar chart shows which artists had the most songs on the chart at the same time.</p>
 </li>
-<li><p><strong>Genre performance varies:</strong> Different genres show different patterns in terms of weeks on the chart. Some genres tend to produce songs with longer chart runs, while others produce songs that chart briefly.</p>
+<li><p><strong>Genre affects how long songs last.</strong> The box plot shows that some genres (like Country) tend to have songs that stick around on the chart longer than others.</p>
 </li>
 </ol>
-<p><strong>Data Quality Notes:</strong></p>
+<p><strong>A couple notes on data quality:</strong></p>
 <ul>
-<li>The weekly position columns contained mixed types (integers, empty strings, and "NA" values) which required careful type conversion.</li>
-<li>The genre labels may not perfectly reflect modern genre classifications.</li>
-<li>The dataset is limited to the year 2000, so conclusions should not be generalized to other time periods.</li>
+<li>The weekly columns were kind of messy - had a mix of numbers, empty strings, and "NA" text that I had to clean up</li>
+<li>The genre labels are a bit questionable (lots of pop songs labeled as "Rock")</li>
+<li>This is just data from 2000, so it might not apply to other years</li>
 </ul>
 </div>
 </div>
